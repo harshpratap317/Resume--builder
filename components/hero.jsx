@@ -13,6 +13,7 @@ const HeroSection = () => {
         const imageElement = imageRef.current;
 
         const handleScroll = () => {
+            if (!imageElement) return;
             const scrollPosition = window.scrollY;
             const scrollThreshold = 100;
 
@@ -33,7 +34,7 @@ const HeroSection = () => {
             <div className="space-y-6 text-center">
                 <div className="space-y-6 mx-auto">
                     <h1 className="text-5xl font-bold md:text-6xl lg:text-7xl xl:text-8xl gradient-title animate-gradient">
-                        Your AI Resume Builder and Carrer Coach
+                        Your AI Resume Builder and Career Coach
                         <br />
                         for Professional Success
                     </h1>
@@ -43,7 +44,7 @@ const HeroSection = () => {
                     </p>
                 </div>
                 <div className="flex justify-center space-x-4">
-                    <Link href="/dashboard">
+                    <Link href="/onboarding">
                         <Button size="lg" className="px-8">
                             Get Started
                         </Button>

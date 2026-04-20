@@ -3,7 +3,7 @@ import React, { useEffect, useState } from 'react'
 import { useForm } from 'react-hook-form';
 import { zodResolver } from "@hookform/resolvers/zod"
 import { onboardingSchema } from '@/app/lib/schema';
-import { useRouter, useSearchParams } from 'next/navigation';
+import { useRouter } from 'next/navigation';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Label } from '@/components/ui/label';
 import { Select, SelectContent, SelectGroup, SelectItem, SelectLabel, SelectTrigger, SelectValue } from '@/components/ui/select';
@@ -15,7 +15,7 @@ import useFetch from '@/hooks/use-fetch';
 import { updateUser } from '@/actions/user';
 import { toast } from 'sonner';
 
-const OnboardingForm = ({ industries }) => {
+const OnboardingForm = ({ industries, isOnboarded }) => {
     const router = useRouter();
     const [selectedIndustry, setSelectedIndustry] = useState(null);
 
@@ -67,11 +67,11 @@ const OnboardingForm = ({ industries }) => {
             <Card className="w-full max-w-lg mt-10 mx-2">
                 <CardHeader>
                     <CardTitle className="gradient-title text-4xl">
-                        Complete Your Profile
+                        {isOnboarded ? "Update Your Industry Profile" : "Complete Your Profile"}
                     </CardTitle>
                     <CardDescription>
-                        Select your industry to get personalized career insights and
-                        recommendations.
+                        Tell us your profession and skills first. Your industry insights,
+                        interview questions, and career suggestions will be personalized from this.
                     </CardDescription>
                 </CardHeader>
 
@@ -191,7 +191,7 @@ const OnboardingForm = ({ industries }) => {
                                     Saving...
                                 </>
                             ) : (
-                                "Complete Profile"
+                                isOnboarded ? "Update Insights Profile" : "Complete Profile"
                             )}
                         </Button>
 
