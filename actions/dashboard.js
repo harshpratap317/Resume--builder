@@ -3,6 +3,7 @@
 import { db } from "@/lib/prisma";
 import { auth } from "@clerk/nextjs/server";
 import { GoogleGenerativeAI } from "@google/generative-ai";
+import { checkUser } from "@/lib/checkuser";
 
 
 const genAI = new GoogleGenerativeAI(process.env.GEMINI_API_KEY);
@@ -110,12 +111,24 @@ export async function getIndustryInsights() {
     const { userId } = await auth();
     if (!userId) throw new Error("Unauthorized");
 
-    const user = await db.user.findUnique({
+    let user = await db.user.findUnique({
         where: { clerkUserId: userId },
         include: {
             industryInsight: true,
         },
     });
+
+    if (!user) {
+        const ensuredUser = await checkUser();
+        if (ensuredUser) {
+            user = await db.user.findUnique({
+                where: { clerkUserId: userId },
+                include: {
+                    industryInsight: true,
+                },
+            });
+        }
+    }
 
     if (!user) throw new Error("User not found");
 
